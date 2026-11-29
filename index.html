@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاسبه‌گر کوین FC</title>
+  <meta name="description" content="محاسبه تعداد بازیکن و ارزش ریالی کوین‌های بازی FC با کسر مالیات و کارمزد فروشگاه" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>محاسبه‌گر کوین FC</h1>
+      <p class="sub">تعداد بازیکن قابل خرید و ارزش نهایی ریالی</p>
+    </header>
+
+    <form id="calc-form" novalidate>
+      <label class="field">
+        <span>تعداد کوین‌های شما</span>
+        <input id="coins" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="مثلاً ۱٬۰۰۰٬۰۰۰" />
+      </label>
+
+      <label class="field">
+        <span>قیمت هر ۱۰۰٬۰۰۰ کوین (ریال)</span>
+        <input id="price" type="text" inputmode="numeric" autocomplete="off"
+               placeholder="مثلاً ۱۰۰٬۰۰۰" />
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="primary">محاسبه</button>
+        <button type="button" id="reset" class="ghost">پاک کردن</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="results" class="results" hidden>
+      <div class="stat main">
+        <span class="label">تعداد بازیکن</span>
+        <span class="value" id="r-players">۰</span>
+      </div>
+      <div class="stat">
+        <span class="label">کوین خالص دریافتی</span>
+        <span class="value" id="r-netcoins">۰</span>
+        <span class="hint" id="r-netcoins-hint"></span>
+      </div>
+      <div class="stat">
+        <span class="label">ارزش کل کوین‌ها (قبل از کسر)</span>
+        <span class="value" id="r-gross">۰</span>
+        <span class="hint">ریال</span>
+      </div>
+      <div class="stat highlight">
+        <span class="label">مبلغ نهایی دریافتی</span>
+        <span class="value" id="r-net">۰</span>
+        <span class="hint">ریال</span>
+      </div>
+      <div class="stat">
+        <span class="label">سهم هر بازیکن (خالص)</span>
+        <span class="value" id="r-perplayer">۰</span>
+        <span class="hint">ریال</span>
+      </div>
+      <p class="formula" id="formula"></p>
+    </section>
+
+    <footer>
+      <p>هر بازیکن: ۳٬۴۰۰ کوین − ۱۷۰ مالیات بازی − ۷۰۰ کارمزد فروشگاه = <b>۲٬۵۳۰ کوین خالص</b></p>
+    </footer>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
